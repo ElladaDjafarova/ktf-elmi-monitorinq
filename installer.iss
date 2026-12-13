@@ -1,20 +1,31 @@
 ; KTF Elmi Monitorinq — Windows quraşdırma faylı (Inno Setup 6)
-#define AppName "KTF Elmi Monitorinq"
+#ifndef AppName
+  #define AppName "KTF Elmi Monitorinq"
+#endif
+#ifndef AppId
+  #define AppId "6F1B6C2E-4A57-4E0B-9C1D-3F2A1B0C9D8E"
+#endif
+#ifndef SetupName
+  #define SetupName "KTF_Elmi_Monitorinq_Setup"
+#endif
+#ifndef Publisher
+  #define Publisher "Kimya texnologiyaları fakültəsi"
+#endif
 #ifndef AppVersion
   #define AppVersion "1.0.0"
 #endif
 
 [Setup]
-AppId={{6F1B6C2E-4A57-4E0B-9C1D-3F2A1B0C9D8E}
+AppId={{{#AppId}}
 AppName={#AppName}
 AppVersion={#AppVersion}
-AppPublisher=Kimya texnologiyaları fakültəsi
+AppPublisher={#Publisher}
 DefaultDirName={localappdata}\Programs\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=dist
-OutputBaseFilename=KTF_Elmi_Monitorinq_Setup
+OutputBaseFilename={#SetupName}
 SetupIconFile=logo.ico
 UninstallDisplayIcon={app}\ElmiMonitorinq.exe
 Compression=lzma2
@@ -33,10 +44,16 @@ Name: "desktopicon"; Description: "Masaüstündə ikon yarat / Create a desktop 
 Source: "dist\ElmiMonitorinq\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 
 [Icons]
-Name: "{group}\Elmi Monitorinq"; Filename: "{app}\ElmiMonitorinq.exe"
+Name: "{group}\{#AppName}"; Filename: "{app}\ElmiMonitorinq.exe"
 Name: "{group}\Müəllim siyahısı (Excel)"; Filename: "{userdocs}\{#AppName}\muellimler.xlsx"
 Name: "{group}\Proqramı sil"; Filename: "{uninstallexe}"
-Name: "{userdesktop}\Elmi Monitorinq"; Filename: "{app}\ElmiMonitorinq.exe"; Tasks: desktopicon
+Name: "{userdesktop}\{#AppName}"; Filename: "{app}\ElmiMonitorinq.exe"; Tasks: desktopicon
+
+#if AppId == "6F1B6C2E-4A57-4E0B-9C1D-3F2A1B0C9D8E"
+[InstallDelete]
+Type: files; Name: "{userdesktop}\Elmi Monitorinq.lnk"
+Type: files; Name: "{group}\Elmi Monitorinq.lnk"
+#endif
 
 [Run]
-Filename: "{app}\ElmiMonitorinq.exe"; Description: "Elmi Monitorinq-i indi aç / Launch now"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\ElmiMonitorinq.exe"; Description: "{#AppName} — indi aç / Launch now"; Flags: nowait postinstall skipifsilent

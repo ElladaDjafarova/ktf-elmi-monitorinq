@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KTF Elmi Monitorinq</title>
+<title>Elmi Monitorinq</title>
 <style>
   :root{
     --navy:#001C80; --navy2:#1F3A9E; --bg:#EEF2F6; --card:#FFFFFF; --line:#DCE3EC; --line2:#EBF0F5;
@@ -202,6 +202,8 @@ function warnTr(w){ return String(w).split('; ').map(x=>{ const m=x.match(/^Scop
 function errTr(e){ return /401/.test(e) ? tr('err401') : e; }
 let D = /*__DATA__*/null;
 const LATEST = D;
+if(LATEST && LATEST.dept_i18n) Object.assign(NAMES, LATEST.dept_i18n);
+function facName(){ const f=(LATEST && LATEST.faculty_i18n)||{}; return LANG==='az' ? LATEST.faculty_name : (f[LANG]||tr('faculty')); }
 const QC = {Q1:'var(--q1)',Q2:'var(--q2)',Q3:'var(--q3)',Q4:'var(--q4)',none:'var(--qn)'};
 let qMode = (D.has_sjr===false) ? 'cs' : (localGet('qmode') || 'cs');  // CiteScore bütün jurnallar üçün var
 
@@ -290,15 +292,16 @@ function quartCard(q, total){
 function cyInfo(s){
   if(s.cyAll) return s.cyAll;
   const arts=(s.eids||Object.keys(D.articles)).map(e=>D.articles[e]).filter(Boolean);
-  return {miss: arts.some(a=>a.cited>0 && (a.cy===undefined || a.cy===null)), n: arts.reduce((x,a)=>x+(a.cy||0),0)};
+  return {miss: arts.some(a=>a.cited>0 && (a.cy===undefined || a.cy===null)), n: arts.reduce((x,a)=>x+(a.cy||0),0), est: arts.some(a=>a.cyx && a.cy>0)};
 }
 function curCit(s){
   const c=cyInfo(s);
-  return c.miss? '—' : fmt(Math.round(c.n));
+  return c.miss? '—' : (c.est?'≈':'')+fmt(Math.round(c.n));
 }
 function curCitNote(s){
   const c=cyInfo(s);
   if(c.miss) return tr('kCitNet',D.this_year);
+  if(c.est) return tr('kCitEst',D.this_year);
   if(s.cy_ext!==undefined && s.cy_ext!==null) return tr('kCitExt',D.this_year,fmt(s.cy_ext),fmt(Math.max(0,Math.round(c.n)-s.cy_ext)));
   return tr('kCitCur',D.this_year);
 }
@@ -517,7 +520,7 @@ function facultyView(){
     return `<tr class="click" data-href="#d=${i}"><td><a href="#d=${i}">${esc(nm(d.name))}</a></td><td>${d.teachers.length}</td><td>${d.articles}</td><td>${fmt(d.citations)}</td>
       <td>${q.Q1}</td><td>${q.Q2}</td><td>${q.Q3}</td><td>${q.Q4}</td>${yearCells(d.eids)}${sdgCell(d.eids)}</tr>`;}).join('');
   return `<div class="crumb">${esc(D.faculty_short)}</div>
-    <h2>${esc(LANG==='az'?D.faculty_name:tr('faculty'))}</h2>
+    <h2>${esc(facName())}</h2>
     <div class="sub">${tr('facSub',D.departments.length,f.teachers)}</div>
     ${topBlock(f, f.by_year, extra)}
     <div class="card"><h3>${tr('depts')}</h3><div class="sub">${tr('deptsSub')}</div>
@@ -540,7 +543,7 @@ function deptView(i){
     if(!t.scopus_id) return `<tr data-q="${esc((t.name+' '+t.position+' '+nm(t.position)).toLowerCase())}"><td>${esc(t.name)} <span class="muted">· ${esc(t.position)}</span><div class="warn">${tr('noId')}${t.raw_id?': '+esc(t.raw_id):''}</div></td><td colspan="9" class="muted" style="text-align:center">—</td></tr>`;
     return `<tr class="click" data-href="#d=${i}&t=${t.j}" data-q="${esc((t.name+' '+t.position+' '+nm(t.position)+' '+(t.scopus_ids||[]).join(' ')).toLowerCase())}"><td><a href="#d=${i}&t=${t.j}">${esc(t.name)}</a> <span class="muted">· ${esc(nm(t.position))}</span>${t.error?`<div class="warn">${esc(errTr(t.error))}</div>`:''}${t.warning?`<div class="warn">⚠ ${esc(warnTr(t.warning))}${tr('checkExcel')}</div>`:''}</td>
       <td>${t.h_index??'—'}</td><td>${t.articles}</td><td>${fmt(t.citations)}</td><td>${q.Q1}</td><td>${q.Q2}</td><td>${q.Q3}</td><td>${q.Q4}</td>${yearCells(t.eids)}${sdgCell(t.eids)}</tr>`;}).join('');
-  return `${backBtn('#', LANG==='az'?D.faculty_name:tr('faculty'))}<div class="crumb"><a href="#">${esc(D.faculty_short)}</a> › ${esc(nm(d.name))}</div>
+  return `${backBtn('#', facName())}<div class="crumb"><a href="#">${esc(D.faculty_short)}</a> › ${esc(nm(d.name))}</div>
     <h2>${esc(nm(d.name))}</h2><div class="sub">${tr('deptSub',d.teachers.length)}</div>
     ${topBlock(d, d.by_year, extra)}
     <div class="card"><div class="head"><div><h3>${tr('teachersT')}</h3><div class="sub">${tr('teachersSub')}</div></div>
@@ -636,7 +639,7 @@ function filtered(pred, label){
   const ty=C.this_year;
   const sum = (o, eids)=>{
     const all = eids.map(e=>LATEST.articles[e]).filter(Boolean);
-    o.cyAll = {miss: all.some(a=>a.cited>0 && (a.cy===undefined || a.cy===null)), n: all.reduce((x,a)=>x+(a.cy||0),0)};
+    o.cyAll = {miss: all.some(a=>a.cited>0 && (a.cy===undefined || a.cy===null)), n: all.reduce((x,a)=>x+(a.cy||0),0), est: all.some(a=>a.cyx && a.cy>0)};
     const arts = eids.map(e=>C.articles[e]).filter(Boolean);
     const q = k=>{ const c={Q1:0,Q2:0,Q3:0,Q4:0,none:0}; arts.forEach(a=>c[a[k]||'none']++); return c; };
     o.eids = eids.filter(e=>C.articles[e]);

@@ -1,0 +1,31 @@
+{
+  "api_key": "6e9fa4cbd2bb25dd4185b35f40a2c0ed",
+  "insttoken": "",
+  "faculty_short": "EF",
+  "faculty_name": "Energetika fakültəsi",
+  "excel_file": "muellimler.xlsx",
+  "skip_sheets": [
+    "Dropdown options"
+  ],
+  "output_html": "dashboard.html",
+  "years_in_chart": 10,
+  "request_pause_sec": 0.2,
+  "university_name": "Azərbaycan Dövlət Neft və Sənaye Universiteti",
+  "faculty_name_en": "Faculty of Energy",
+  "faculty_name_ru": "Энергетический факультет",
+  "app_name": "EF Elmi Monitorinq",
+  "setup_name": "EF_Elmi_Monitorinq_Setup",
+  "department_i18n": {
+    "Fizika": [
+      "Fizika",
+      "Physics",
+      "Физика"
+    ],
+    "Elektromexanika": [
+      "Elektromexanika",
+      "Electromechanics",
+      "Электромеханика"
+    ]
+  },
+  "app_id": "022F5EFA-3FBA-4975-8AE1-1BD060103C13"
+}

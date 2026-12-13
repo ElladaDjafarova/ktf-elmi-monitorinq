@@ -11,8 +11,24 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        faculty: [ef, bif, rtf]
     steps:
       - uses: actions/checkout@v4
+
+      - name: Fakültə faylları (${{ matrix.faculty }})
+        shell: pwsh
+        run: |
+          $dir = "faculties\${{ matrix.faculty }}"
+          Copy-Item "$dir\config.json" config.json -Force
+          Copy-Item "$dir\muellimler.xlsx" muellimler.xlsx -Force
+          $c = Get-Content config.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          "APP_NAME=$($c.app_name)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          "APP_ID=$($c.app_id)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          "SETUP_NAME=$($c.setup_name)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          "PUBLISHER=$($c.faculty_name)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Lazım olan fayllar yerindədirmi
         shell: pwsh
@@ -45,7 +61,7 @@ jobs:
             } catch {}
           }
           Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
-          $log = Join-Path $env:APPDATA "KTF Elmi Monitorinq\data\log.txt"
+          $log = Join-Path $env:APPDATA "$env:APP_NAME\data\log.txt"
           if (Test-Path $log) { Get-Content $log -Tail 40 }
           if (-not $ok) { throw "Proqram açılmadı — yuxarıdakı jurnala baxın" }
           Write-Host "Proqram işləyir"
@@ -59,14 +75,23 @@ jobs:
           # Inno Setup Azərbaycan hərfləri üçün UTF-8 BOM tələb edir
           python -c "p='installer.iss';s=open(p,encoding='utf-8-sig').read();open(p,'w',encoding='utf-8-sig').write(s)"
           $ver = "1.0.$env:GITHUB_RUN_NUMBER"
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$ver" installer.iss
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$ver" "/DAppName=$env:APP_NAME" "/DAppId=$env:APP_ID" "/DSetupName=$env:SETUP_NAME" "/DPublisher=$env:PUBLISHER" installer.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup xətası" }
 
       - name: Faylı yüklə (Artifacts)
         uses: actions/upload-artifact@v4
         with:
-          name: KTF_Elmi_Monitorinq_Setup
-          path: dist/KTF_Elmi_Monitorinq_Setup.exe
+          name: ${{ env.SETUP_NAME }}
+          path: dist/${{ env.SETUP_NAME }}.exe
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
 
       - name: Release — yükləmə linki
         uses: softprops/action-gh-release@v2
@@ -74,7 +99,11 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: Elmi Monitorinq 1.0.${{ github.run_number }}
           body: |
-            Windows quraşdırma faylı. KTF_Elmi_Monitorinq_Setup.exe → Next → Install.
+            Windows quraşdırma faylları — hər fakültə üçün ayrıca:
+            EF_Elmi_Monitorinq_Setup.exe — Energetika fakültəsi
+            BIF_Elmi_Monitorinq_Setup.exe — Biznes və idarəetmə fakültəsi
+            RTF_Elmi_Monitorinq_Setup.exe — Rəqəmsal texnologiyalar fakültəsi
+            Öz fakültənizin faylını yükləyin → Next → Install.
             "Windows protected your PC" görünsə: More info → Run anyway.
-          files: dist/KTF_Elmi_Monitorinq_Setup.exe
+          files: dist/*.exe
           make_latest: true

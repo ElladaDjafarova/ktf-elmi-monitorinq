@@ -15,7 +15,18 @@ import threading
 import time
 import traceback
 
-APP_NAME = "KTF Elmi Monitorinq"
+
+
+def _app_name():
+    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    try:
+        with open(os.path.join(base, "config.json"), encoding="utf-8") as f:
+            return json.load(f).get("app_name") or "KTF Elmi Monitorinq"
+    except Exception:
+        return "KTF Elmi Monitorinq"
+
+
+APP_NAME = _app_name()
 
 
 def res_dir():

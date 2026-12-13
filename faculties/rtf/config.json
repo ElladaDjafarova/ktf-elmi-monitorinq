@@ -1,0 +1,31 @@
+{
+  "api_key": "6e9fa4cbd2bb25dd4185b35f40a2c0ed",
+  "insttoken": "",
+  "faculty_short": "RTF",
+  "faculty_name": "Rəqəmsal texnologiyalar fakültəsi",
+  "excel_file": "muellimler.xlsx",
+  "skip_sheets": [
+    "Dropdown options"
+  ],
+  "output_html": "dashboard.html",
+  "years_in_chart": 10,
+  "request_pause_sec": 0.2,
+  "university_name": "Azərbaycan Dövlət Neft və Sənaye Universiteti",
+  "faculty_name_en": "Faculty of Digital Technologies",
+  "faculty_name_ru": "Факультет цифровых технологий",
+  "app_name": "RTF Elmi Monitorinq",
+  "setup_name": "RTF_Elmi_Monitorinq_Setup",
+  "department_i18n": {
+    "Riyaziyyat": [
+      "Riyaziyyat",
+      "Mathematics",
+      "Математика"
+    ],
+    "İT": [
+      "İT",
+      "Information Technologies",
+      "Информационные технологии"
+    ]
+  },
+  "app_id": "F1006D7B-592A-4B8C-859E-CFA7741D0FD7"
+}

@@ -1,0 +1,26 @@
+{
+  "api_key": "6e9fa4cbd2bb25dd4185b35f40a2c0ed",
+  "insttoken": "",
+  "faculty_short": "BİF",
+  "faculty_name": "Biznes və idarəetmə fakültəsi",
+  "excel_file": "muellimler.xlsx",
+  "skip_sheets": [
+    "Dropdown options"
+  ],
+  "output_html": "dashboard.html",
+  "years_in_chart": 10,
+  "request_pause_sec": 0.2,
+  "university_name": "Azərbaycan Dövlət Neft və Sənaye Universiteti",
+  "faculty_name_en": "Faculty of Business and Management",
+  "faculty_name_ru": "Факультет бизнеса и управления",
+  "app_name": "BIF Elmi Monitorinq",
+  "setup_name": "BIF_Elmi_Monitorinq_Setup",
+  "department_i18n": {
+    "İqtisadiyyat": [
+      "İqtisadiyyat",
+      "Economics",
+      "Экономика"
+    ]
+  },
+  "app_id": "6A0EF5AC-E50D-42B4-BD3C-D1C95F0CF326"
+}
