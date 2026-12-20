@@ -1,0 +1,36 @@
+{
+  "api_key": "6e9fa4cbd2bb25dd4185b35f40a2c0ed",
+  "insttoken": "",
+  "faculty_short": "SMF",
+  "faculty_name": "Sənaye mühəndisliyi fakültəsi",
+  "excel_file": "muellimler.xlsx",
+  "skip_sheets": [
+    "Dropdown options"
+  ],
+  "output_html": "dashboard.html",
+  "years_in_chart": 10,
+  "request_pause_sec": 0.2,
+  "university_name": "Azərbaycan Dövlət Neft və Sənaye Universiteti",
+  "faculty_name_en": "Faculty of Industrial Engineering",
+  "faculty_name_ru": "Факультет промышленной инженерии",
+  "app_name": "SMF Elmi Monitorinq",
+  "setup_name": "SMF_Elmi_Monitorinq_Setup",
+  "department_i18n": {
+    "Mexanika mühəndisliyi": [
+      "Mexanika mühəndisliyi",
+      "Mechanical Engineering",
+      "Механическая инженерия"
+    ],
+    "Elektronika və avtomatika": [
+      "Elektronika və avtomatika",
+      "Electronics and Automation",
+      "Электроника и автоматика"
+    ],
+    "Cihaz mühəndisliyi": [
+      "Cihaz mühəndisliyi",
+      "Instrument Engineering",
+      "Приборостроение"
+    ]
+  },
+  "app_id": "9D4B7E21-6C3A-4F85-B1E2-7A0C5D8F3E64"
+}

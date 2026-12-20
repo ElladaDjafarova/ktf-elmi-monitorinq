@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        faculty: [ef, bif, rtf]
+        faculty: [ef, bif, rtf, smf]
     steps:
       - uses: actions/checkout@v4
 
@@ -103,6 +103,7 @@ jobs:
             EF_Elmi_Monitorinq_Setup.exe — Energetika fakültəsi
             BIF_Elmi_Monitorinq_Setup.exe — Biznes və idarəetmə fakültəsi
             RTF_Elmi_Monitorinq_Setup.exe — Rəqəmsal texnologiyalar fakültəsi
+            SMF_Elmi_Monitorinq_Setup.exe — Sənaye mühəndisliyi fakültəsi
             Öz fakültənizin faylını yükləyin → Next → Install.
             "Windows protected your PC" görünsə: More info → Run anyway.
           files: dist/*.exe

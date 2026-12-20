@@ -12,6 +12,7 @@ case "$F" in
   ef) PORT=8771 ;;
   bif) PORT=8772 ;;
   rtf) PORT=8773 ;;
+  smf) PORT=8774 ;;
   *) PORT=8780 ;;
 esac
 KTF_HOME="$PWD/faculties/$F" KTF_RES="$PWD" exec python3 scopus_monitor.py --serve --port "$PORT" "$@"

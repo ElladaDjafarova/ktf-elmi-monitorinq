@@ -7,6 +7,7 @@ Sağ tərəfdə **Releases** → ən son versiya → öz fakültənizin faylı:
 - `EF_Elmi_Monitorinq_Setup.exe` — Energetika fakültəsi
 - `BIF_Elmi_Monitorinq_Setup.exe` — Biznes və idarəetmə fakültəsi
 - `RTF_Elmi_Monitorinq_Setup.exe` — Rəqəmsal texnologiyalar fakültəsi
+- `SMF_Elmi_Monitorinq_Setup.exe` — Sənaye mühəndisliyi fakültəsi
 Quraşdırma: Next → Install. "Windows protected your PC" görünsə: **More info → Run anyway**.
 Python və ya başqa proqram lazım deyil.
 
@@ -18,5 +19,5 @@ Dəyişib yadda saxlayın, sonra tətbiqdə **Yenilə** basın.
 Faylları dəyişib `main`-ə yükləyin — GitHub Actions yeni quraşdırma faylı yığır və Releases-ə qoyur.
 
 ## Fakültələr
-Hər fakültənin `config.json` və `muellimler.xlsx` faylı `faculties/<kod>/` qovluğundadır (ktf, ef, bif, rtf).
-Mac/Linux-da vebdə baxmaq: `./run.sh ef` (və ya `bif`, `rtf`, `ktf`).
+Hər fakültənin `config.json` və `muellimler.xlsx` faylı `faculties/<kod>/` qovluğundadır (ktf, ef, bif, rtf, smf).
+Mac/Linux-da vebdə baxmaq: `./run.sh ef` (və ya `bif`, `rtf`, `smf`, `ktf`).
