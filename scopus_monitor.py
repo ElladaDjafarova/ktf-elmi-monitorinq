@@ -1238,8 +1238,22 @@ def free_port(port):
     return bool(pids)
 
 
+MY_FACULTY = None
+
+
+def _other_faculty(port):
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/status", timeout=2) as r:
+            f = json.loads(r.read().decode("utf-8")).get("faculty")
+            return bool(f) and f != MY_FACULTY
+    except Exception:
+        return False
+
+
 def serve(args, port, background=False):
     """Lokal server: dashboard + 'Yenilə' düyməsi üçün /api/refresh və /api/status."""
+    global MY_FACULTY
+    MY_FACULTY = load_config().get("faculty_short")
     import threading
     from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
@@ -1284,7 +1298,7 @@ def serve(args, port, background=False):
 
         def do_GET(self):
             if self.path.startswith("/api/status"):
-                return self._json(STATUS)
+                return self._json(dict(STATUS, faculty=MY_FACULTY))
             if self.path.startswith("/api/snapshot"):
                 q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
                 day = (q.get("date") or [""])[0]
@@ -1321,12 +1335,14 @@ def serve(args, port, background=False):
             # tətbiq artıq açıqdırsa — yeni nüsxə köhnəni öldürmür, sadəcə ona qoşulur
             try:
                 with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/status", timeout=2) as r:
-                    if "running" in json.loads(r.read().decode("utf-8")):
+                    st = json.loads(r.read().decode("utf-8"))
+                    if "running" in st and st.get("faculty") == MY_FACULTY:
                         return f"http://127.0.0.1:{port}/"
             except Exception:
                 pass
         # port tutulub — köhnə nüsxəni dayandır və yenidən cəhd et, alınmasa növbəti boş port
-        free_port(port)
+        if not _other_faculty(port):
+            free_port(port)
         for p in range(port, port + 20):
             try:
                 httpd = ThreadingHTTPServer(("127.0.0.1", p), H)

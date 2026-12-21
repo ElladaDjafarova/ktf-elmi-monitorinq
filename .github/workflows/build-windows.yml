@@ -29,6 +29,7 @@ jobs:
           "APP_ID=$($c.app_id)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
           "SETUP_NAME=$($c.setup_name)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
           "PUBLISHER=$($c.faculty_name)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          "APP_PORT=$($c.port)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Lazım olan fayllar yerindədirmi
         shell: pwsh
@@ -56,7 +57,7 @@ jobs:
           for ($i = 0; $i -lt 40; $i++) {
             Start-Sleep -Seconds 2
             try {
-              $r = Invoke-WebRequest -UseBasicParsing "http://127.0.0.1:8765/api/status" -TimeoutSec 3
+              $r = Invoke-WebRequest -UseBasicParsing "http://127.0.0.1:$env:APP_PORT/api/status" -TimeoutSec 3
               if ($r.StatusCode -eq 200) { $ok = $true; break }
             } catch {}
           }

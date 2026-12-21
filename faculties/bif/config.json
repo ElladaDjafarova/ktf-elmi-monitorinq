@@ -27,5 +27,6 @@
       "Бизнес-аналитика"
     ]
   },
-  "app_id": "6A0EF5AC-E50D-42B4-BD3C-D1C95F0CF326"
+  "app_id": "6A0EF5AC-E50D-42B4-BD3C-D1C95F0CF326",
+  "port": 8767
 }

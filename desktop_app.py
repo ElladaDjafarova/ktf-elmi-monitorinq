@@ -17,16 +17,17 @@ import traceback
 
 
 
-def _app_name():
+def _bundled_config():
     base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
     try:
         with open(os.path.join(base, "config.json"), encoding="utf-8") as f:
-            return json.load(f).get("app_name") or "KTF Elmi Monitorinq"
+            return json.load(f)
     except Exception:
-        return "KTF Elmi Monitorinq"
+        return {}
 
 
-APP_NAME = _app_name()
+APP_NAME = _bundled_config().get("app_name") or "KTF Elmi Monitorinq"
+APP_PORT = int(_bundled_config().get("port") or 8765)
 
 
 def res_dir():
@@ -123,7 +124,7 @@ def main():
     docs = prepare()
     import scopus_monitor as sm  # KTF_HOME / KTF_RES təyin olunandan sonra
 
-    url = sm.serve(Args(), 8765, background=True)
+    url = sm.serve(Args(), APP_PORT, background=True)
     if not url:
         error_box("Proqram başlaya bilmədi (port tapılmadı). Kompüteri yenidən başladıb yenə cəhd edin.")
         return

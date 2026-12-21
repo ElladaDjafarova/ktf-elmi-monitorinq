@@ -16,5 +16,6 @@
   "app_name": "KTF Elmi Monitorinq",
   "setup_name": "KTF_Elmi_Monitorinq_Setup",
   "app_id": "6F1B6C2E-4A57-4E0B-9C1D-3F2A1B0C9D8E",
-  "department_i18n": {}
+  "department_i18n": {},
+  "port": 8765
 }
